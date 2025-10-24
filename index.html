@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Protótipo Esfirraria</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+ 
+  <!-- Tela 1: Home -->
+  <div id="home-screen">
+    <h1>Esfirraria Delícia</h1>
+    <button onclick="showScreen('menu-screen')">Pedir Agora</button>
+  </div>
+ 
+  <!-- Tela 2: Menu de Pedidos -->
+  <div id="menu-screen" class="hidden">
+    <h2>Escolha sua Esfirra</h2>
+ 
+    <div class="product" data-name="Esfirra de Carne" data-price="5">
+      <img src="assets/images/esfirra_carne.webp" alt="Esfirra de Carne" />
+      <div class="product-info">
+        <div>Esfirra de Carne - R$5,00</div>
+        <div class="quantity-controls">
+          <button onclick="changeQuantity(this, -1)">-</button>
+          <input type="text" value="1" readonly style="width:30px; text-align:center;" />
+          <button onclick="changeQuantity(this, 1)">+</button>
+          <button onclick="addToCart('Esfirra de Carne', 5, this)">Adicionar</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="product" data-name="Esfirra de Queijo" data-price="4.5">
+      <img src="assets/images/esfirra_queijo.webp" alt="Esfirra de Queijo" />
+      <div class="product-info">
+        <div>Esfirra de Queijo - R$4,50</div>
+        <div class="quantity-controls">
+          <button onclick="changeQuantity(this, -1)">-</button>
+          <input type="text" value="1" readonly style="width:30px; text-align:center;" />
+          <button onclick="changeQuantity(this, 1)">+</button>
+          <button onclick="addToCart('Esfirra de Queijo', 4.5, this)">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product" data-name="Esfirra de Frango" data-price="4.8">
+        <img src="assets/images/esfinhafrango.jpg" alt="Esfirra de Queijo" />
+        <div class="product-info">
+          <div>Esfirra de frango - R$4,80</div>
+          <div class="quantity-controls">
+            <button onclick="changeQuantity(this, -1)">-</button>
+            <input type="text" value="1" readonly style="width:30px; text-align:center;" />
+            <button onclick="changeQuantity(this, 1)">+</button>
+            <button onclick="addToCart('Esfirra de Frango', 4.8, this)">Adicionar</button>
+          </div>
+        </div>
+      </div>
+ 
+    <button class="secondary" onclick="showScreen('cart-screen')">Ver Carrinho</button>
+    <button class="secondary" onclick="showScreen('home-screen')">Voltar</button>
+  </div>
+ 
+  <!-- Tela 3: Carrinho -->
+  <div id="cart-screen" class="hidden">
+    <h2>Seu Carrinho</h2>
+    <div id="cart-items"></div>
+    <div class="total" id="cart-total"></div>
+    <button onclick="showScreen('checkout-screen')" id="checkout-btn" disabled>Finalizar Pedido</button>
+    <button class="secondary" onclick="showScreen('menu-screen')">Voltar para Pedidos</button>
+  </div>
+ 
+  <!-- Tela 4: Cadastro/Entrega -->
+  <div id="checkout-screen" class="hidden">
+    <h2>Informe seus dados para entrega</h2>
+    <label>Nome completo:</label>
+    <input type="text" id="name" />
+    <label>Endereço:</label>
+    <input type="text" id="address" />
+    <label>Telefone:</label>
+    <input type="tel" id="phone" />
+    <button onclick="confirmOrder()">Confirmar Pedido</button>
+    <button class="secondary" onclick="showScreen('cart-screen')">Voltar para Carrinho</button>
+  </div>
+ 
+  <!-- Tela 5: Confirmação -->
+  <div id="confirmation-screen" class="hidden">
+    <h2>Pedido Recebido!</h2>
+    <p id="confirmation-msg"></p>
+    <button onclick="resetOrder()">Fazer novo pedido</button>
+    <button onclick="showScreen('home-screen')">Voltar para Home</button>
+  </div>
+ 
+</div>
+ 
+<script src="assets/js/script.js"></script>
+ 
+</body>
+</html>
